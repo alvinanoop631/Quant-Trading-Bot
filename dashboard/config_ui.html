@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Trading Configuration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+    .form-label {
+      color: #e0e0e0;
+    }
+    .form-control {
+      background-color: #1e1e1e !important;
+      border: 1px solid #333 !important;
+      color: #e0e0e0 !important;
+      caret-color: #e0e0e0 !important;
+      -webkit-text-fill-color: #e0e0e0 !important;
+    }
+    .form-control::placeholder {
+      color: #aaa;
+      opacity: 1;
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:hover {
+      -webkit-text-fill-color: #e0e0e0 !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    .form-control:focus {
+      background-color: #2a2a2a !important;
+      border-color: #5e5e5e !important;
+      box-shadow: none;
+    }
+    fieldset {
+      border: 1px solid #333;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+    }
+    legend {
+      width: auto;
+      padding: 0 10px;
+      font-size: 1.2rem;
+    }
+    .btn-primary {
+      background-color: #007bff;
+      border-color: #007bff;
+    }
+    .alert {
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Trading App</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('index') }}">Back</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Menu
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenu">
+              <li><a class="dropdown-item" href="{{ url_for('index') }}">Home</a></li>
+              <li><a class="dropdown-item" href="#">Configuration</a></li>
+              <li><a class="dropdown-item" href="#">Backtest</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container my-4">
+    <h1 class="mb-4">Trading Configuration</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert alert-info">
+          <ul class="mb-0">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endwith %}
+    <form method="post">
+      <div class="row">
+        <!-- Column 1: Analysis Settings and Transaction -->
+        <div class="col-md-4">
+          <fieldset>
+            <legend>Analysis Settings</legend>
+            <div class="mb-3">
+              <label for="analysis_period" class="form-label">Period:</label>
+              <input type="text" name="analysis_period" id="analysis_period" class="form-control" placeholder="e.g., 2020-01-01 to 2020-12-31" value="{{ config.analysis.period or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="analysis_interval" class="form-label">Interval:</label>
+              <input type="text" name="analysis_interval" id="analysis_interval" class="form-control" placeholder="e.g., 1d, 1h" value="{{ config.analysis.interval or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="analysis_initial_capital" class="form-label">Initial Capital:</label>
+              <input type="text" name="analysis_initial_capital" id="analysis_initial_capital" class="form-control" placeholder="e.g., 10000" value="{{ config.analysis.initial_capital or '' }}">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Transaction Cost %:</legend>
+            <div class="mb-3">
+              <input type="text" name="tx_cost" id="tx_cost" class="form-control" placeholder="e.g., 0.1" value="{{ config.transaction.cost or '' }}">
+            </div>
+          </fieldset>
+        </div>
+        <!-- Column 2: RSI Settings and MACD Settings -->
+        <div class="col-md-4">
+          <fieldset>
+            <legend>RSI Settings</legend>
+            <div class="mb-3">
+              <label for="rsi_buy_threshold" class="form-label">Buy Threshold:</label>
+              <input type="number" step="1" min="1" name="rsi_buy_threshold" id="rsi_buy_threshold" class="form-control" placeholder="e.g., 30" value="{{ config.rsi.buy_threshold or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="rsi_sell_threshold" class="form-label">Sell Threshold:</label>
+              <input type="number" step="1" min="1" name="rsi_sell_threshold" id="rsi_sell_threshold" class="form-control" placeholder="e.g., 70" value="{{ config.rsi.sell_threshold or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="rsi_period" class="form-label">Period:</label>
+              <input type="number" step="1" min="1" name="rsi_period" id="rsi_period" class="form-control" placeholder="e.g., 14" value="{{ config.rsi.period or '' }}">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>MACD Settings</legend>
+            <div class="mb-3">
+              <label for="macd_short_window" class="form-label">Short Window:</label>
+              <input type="number" step="1" min="1" name="macd_short_window" id="macd_short_window" class="form-control" placeholder="e.g., 12" value="{{ config.macd.short_window or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="macd_long_window" class="form-label">Long Window:</label>
+              <input type="number" step="1" min="1" name="macd_long_window" id="macd_long_window" class="form-control" placeholder="e.g., 26" value="{{ config.macd.long_window or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="macd_signal_window" class="form-label">Signal Window:</label>
+              <input type="number" step="1" min="1" name="macd_signal_window" id="macd_signal_window" class="form-control" placeholder="e.g., 9" value="{{ config.macd.signal_window or '' }}">
+            </div>
+          </fieldset>
+        </div>
+        <!-- Column 3: RSIMACD Settings -->
+        <div class="col-md-4">
+          <fieldset>
+            <legend>RSIMACD Settings</legend>
+            <div class="mb-3">
+              <label for="rsimacd_buy_threshold" class="form-label">Buy Threshold:</label>
+              <input type="number" step="1" min="1" name="rsimacd_buy_threshold" id="rsimacd_buy_threshold" class="form-control" placeholder="e.g., 1" value="{{ config.rsimacd.buy_threshold or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="rsimacd_sell_threshold" class="form-label">Sell Threshold:</label>
+              <input type="number" step="1" min="1" name="rsimacd_sell_threshold" id="rsimacd_sell_threshold" class="form-control" placeholder="e.g., 1" value="{{ config.rsimacd.sell_threshold or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="rsimacd_period" class="form-label">Period:</label>
+              <input type="number" step="1" min="1" name="rsimacd_period" id="rsimacd_period" class="form-control" placeholder="e.g., 14" value="{{ config.rsimacd.period or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="rsimacd_short_window" class="form-label">Short Window:</label>
+              <input type="number" step="1" min="1" name="rsimacd_short_window" id="rsimacd_short_window" class="form-control" placeholder="e.g., 12" value="{{ config.rsimacd.short_window or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="rsimacd_long_window" class="form-label">Long Window:</label>
+              <input type="number" step="1" min="1" name="rsimacd_long_window" id="rsimacd_long_window" class="form-control" placeholder="e.g., 26" value="{{ config.rsimacd.long_window or '' }}">
+            </div>
+            <div class="mb-3">
+              <label for="rsimacd_signal_window" class="form-label">Signal Window:</label>
+              <input type="number" step="1" min="1" name="rsimacd_signal_window" id="rsimacd_signal_window" class="form-control" placeholder="e.g., 9" value="{{ config.rsimacd.signal_window or '' }}">
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary">Update Configuration</button>
+      </div>
+    </form>
+  </div>
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

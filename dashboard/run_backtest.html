@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Run Backtest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+    .form-label {
+      color: #e0e0e0;
+    }
+    .form-control,
+    .form-select {
+      background-color: #1e1e1e !important;
+      border: 1px solid #333 !important;
+      color: #e0e0e0 !important;
+      caret-color: #e0e0e0 !important;
+      -webkit-text-fill-color: #e0e0e0 !important;
+    }
+    .form-control::placeholder,
+    .form-select::placeholder {
+      color: #aaa;
+      opacity: 1;
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:hover,
+    select:-webkit-autofill,
+    select:-webkit-autofill:focus,
+    select:-webkit-autofill:hover {
+      -webkit-text-fill-color: #e0e0e0 !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    .form-control:focus,
+    .form-select:focus {
+      background-color: #2a2a2a !important;
+      border-color: #5e5e5e !important;
+      box-shadow: none;
+    }
+    .btn-primary {
+      background-color: #007bff;
+      border-color: #007bff;
+    }
+    a {
+      color: #007bff;
+    }
+    pre {
+      background-color: #1e1e1e;
+      padding: 1rem;
+      border: 1px solid #333;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{ url_for('index') }}">Trading Bot App</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+              aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('config_ui') }}">Update Config</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container">
+    <h1 class="mb-4">Run Backtest</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-3">
+          {% for category, message in messages %}
+            <div class="alert {{ 'alert-success' if category == 'success' else 'alert-danger' }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <form method="POST" class="mb-4">
+      <div class="mb-3">
+        <label for="ticker" class="form-label">Ticker:</label>
+        <input type="text" id="ticker" name="ticker" class="form-control" placeholder="e.g., AAPL" required>
+      </div>
+      <div class="mb-3">
+        <label for="selected_method" class="form-label">Selected Method:</label>
+        <select id="selected_method" name="selected_method" class="form-select" required>
+          <option value="RSI">RSI</option>
+          <option value="MACD">MACD</option>
+          <option value="RSIMACD">RSIMACD</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Run Backtest</button>
+    </form>
+    {% if result %}
+      <h2>Backtest Result:</h2>
+      <pre>{{ result }}</pre>
+    {% endif %}
+    <a href="{{ url_for('index') }}" class="btn btn-link">Back to Home</a>
+  </div>
+  
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

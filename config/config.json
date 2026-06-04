@@ -1,0 +1,28 @@
+{
+    "analysis": {
+        "period": "2y",
+        "interval": "1d",
+        "initial_capital": "10000"
+    },
+    "transaction": {
+        "cost": "0.001"
+    },
+    "rsi": {
+        "buy_threshold": "30",
+        "sell_threshold": "70",
+        "period": "12"
+    },
+    "macd": {
+        "short_window": "12",
+        "long_window": "26",
+        "signal_window": "9"
+    },
+    "rsimacd": {
+        "buy_threshold": "40",
+        "sell_threshold": "60",
+        "period": "12",
+        "short_window": "12",
+        "long_window": "26",
+        "signal_window": "9"
+    }
+}
